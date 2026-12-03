@@ -1,0 +1,9 @@
+{
+  "name": "vibe-coding",
+  "version": "1.0.0",
+  "description": "교사용 바이브 코딩: Google Apps Script 웹앱, clasp 배포, Firebase 실시간 연동, HANDOFF 이어하기",
+  "author": {
+    "name": "dessa95"
+  },
+  "keywords": ["teacher", "education", "google-apps-script", "clasp", "firebase", "korean"]
+}

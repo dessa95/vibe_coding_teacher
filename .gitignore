@@ -1,0 +1,8 @@
+# 개인 설정과 비밀값은 올리지 않기
+my-context.md
+.env
+.clasp.json
+.firebaserc
+personal/
+*.xlsx
+*.csv
