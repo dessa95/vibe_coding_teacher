@@ -1,18 +1,20 @@
 ---
 name: vibe-coding-app
-description: 교사가 Claude Code와 대화하며 수업·담임·연수·행사용 웹앱이나 게임을 만들고 고치고 배포할 때 쓰는 스킬. Google Apps Script(GAS) 웹앱, 구글 시트, clasp 배포, Firebase 실시간 연동, PWA 설치, HANDOFF.md 이어하기를 다룬다. "앱 만들어 줘", "웹앱", "GAS", "clasp", "배포해 줘", "HANDOFF 읽고 이어서", "수정하고 배포까지" 같은 요청에 사용한다.
+description: 교사가 AI 코딩 도구(Claude Code, Codex, Gemini CLI 등)와 대화하며 수업·담임·연수·행사용 웹앱이나 게임을 만들고 고치고 배포할 때 쓰는 스킬. Google Apps Script(GAS) 웹앱, 구글 시트, clasp 배포, Firebase 실시간 연동, PWA 설치, HANDOFF.md 이어하기를 다룬다. "앱 만들어 줘", "웹앱", "GAS", "clasp", "배포해 줘", "HANDOFF 읽고 이어서", "수정하고 배포까지" 같은 요청에 사용한다.
 ---
 
 # 바이브 코딩으로 앱 만들기 (교사용)
 
-코딩을 잘 모르는 선생님이 말로 요청하면, Claude가 기획부터 배포와 확인까지 끝내는 작업 방식이다.
+코딩을 잘 모르는 선생님이 말로 요청하면, AI가 기획부터 배포와 확인까지 끝내는 작업 방식이다.
 선생님은 코드를 읽지 않는다. 배포된 화면을 직접 써 보고 판단한다. 그러니 **"고쳤다"는 말이 아니라 실제 화면이 기준**이다.
 
 ---
 
 ## 0. 시작하기 전에 (매번)
 
-1. **개인 설정 파일 읽기**: `~/.claude/my-context.md`가 있으면 먼저 읽는다.
+1. **개인 설정 파일 읽기**: 아래 위치 중 처음 찾은 `my-context.md`를 먼저 읽는다.
+   - 프로젝트 폴더의 `my-context.md`
+   - 홈 폴더의 `~/.claude/my-context.md`, `~/.agents/my-context.md`, `~/.codex/my-context.md`, `~/.gemini/my-context.md`
    - 이 파일에는 학교, 시정표, 관리자 아이디, 구글 계정, 기기, 개발 폴더처럼 사람마다·학교마다 다른 정보가 있다.
    - 파일이 없으면 작업에 꼭 필요한 것만 물어본다. 그리고 `references/my-context.template.md`를 복사해서 만들어 두자고 한 번 제안한다.
    - 이 파일 내용(특히 비밀번호·키)을 코드, README, HANDOFF.md에 절대 옮겨 적지 않는다.
