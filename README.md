@@ -33,6 +33,7 @@ https://da.gd/vibechat 를 읽고, 이 대화에서는 그 규칙대로 나를 �
 - 배포된 실제 화면에서 확인한 뒤, 번호별 표로 결과를 보고합니다.
 - GAS 웹앱 설정과 배포 주소를 유지합니다.
 - 비밀번호와 API 키를 코드에 쓰지 않습니다(스크립트 속성 사용).
+- 학생 정보는 무작위 번호표(UID)로 연결하고 이름·학번·연락처는 암호화해 둡니다. 화면은 그대로, 시트 파일에서만 가려집니다.
 - HANDOFF.md로 다음 세션에서 바로 이어 갈 수 있게 합니다.
 
 ## 직접 설치하고 싶다면 (Claude Code)
@@ -93,6 +94,7 @@ plugins/vibe-coding/skills/vibe-coding-app/
    ├─ gas-clasp.md               ← GAS 웹앱 구조, clasp 배포, 단축 URL
    ├─ firebase-realtime.md       ← Firebase 실시간 연동, PWA 설치형 앱
    ├─ secrets-and-login.md       ← 비밀값, 관리자 로그인(한/영 실수 허용), 키 발급
+   ├─ student-privacy.md         ← 학생 개인정보: 무작위 UID, 칸 암호화, 복구 열쇠, 옛 시트 옮기기
    ├─ design-guide.md            ← AI 티 안 나는 디자인 기준
    ├─ verify-checklist.md        ← 배포 전후 확인 체크리스트
    ├─ handoff-template.md        ← HANDOFF.md 양식

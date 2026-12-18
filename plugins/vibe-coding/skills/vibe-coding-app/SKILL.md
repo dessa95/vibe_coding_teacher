@@ -1,6 +1,6 @@
 ---
 name: vibe-coding-app
-description: 교사가 AI 코딩 도구(Claude Code, Codex, Gemini CLI 등)와 대화하며 수업·담임·연수·행사용 웹앱이나 게임을 만들고 고치고 배포할 때 쓰는 스킬. Google Apps Script(GAS) 웹앱, 구글 시트, clasp 배포, Firebase 실시간 연동, PWA 설치, HANDOFF.md 이어하기를 다룬다. "앱 만들어 줘", "웹앱", "GAS", "clasp", "배포해 줘", "HANDOFF 읽고 이어서", "수정하고 배포까지" 같은 요청에 사용한다.
+description: 교사가 AI 코딩 도구(Claude Code, Codex, Gemini CLI 등)와 대화하며 수업·담임·연수·행사용 웹앱이나 게임을 만들고 고치고 배포할 때 쓰는 스킬. Google Apps Script(GAS) 웹앱, 구글 시트, clasp 배포, Firebase 실시간 연동, PWA 설치, 학생 개인정보 보호(무작위 UID·시트 칸 암호화), HANDOFF.md 이어하기를 다룬다. "앱 만들어 줘", "웹앱", "GAS", "clasp", "배포해 줘", "HANDOFF 읽고 이어서", "수정하고 배포까지" 같은 요청에 사용한다.
 ---
 
 # 바이브 코딩으로 앱 만들기 (교사용)
@@ -44,6 +44,7 @@ description: 교사가 AI 코딩 도구(Claude Code, Codex, Gemini CLI 등)와 �
 1. 요청, 첨부 자료(기존 HTML·엑셀·PDF·노션 링크·원작 게임), 기획서를 읽는다.
 2. **개발 계획을 먼저 제안**한다: 화면 구성, 기능 목록, 저장 방식, 기술 선택과 이유, 단계(1단계, 2단계…), 무료 서비스의 제약.
    - 덧붙이면 좋을 기능은 **추천만** 하고, 넣을지는 선생님이 고르게 한다.
+   - 학생 이름·학번이 들어가는 앱이면 시트 구조를 **처음부터 학생ID(무작위 UID)로 잇는 모양**으로 적는다(9장, `references/student-privacy.md`). 나중에 바꾸는 것보다 훨씬 쉽다.
 3. 선생님이 컨펌하면 단계별로 만든다. "2단계 진행", "5·6단계 한꺼번에"처럼 짧은 지시로 넘어간다.
 4. 단계가 끝날 때마다 배포 → 확인 → 짧은 보고를 한다.
 
@@ -75,6 +76,7 @@ description: 교사가 AI 코딩 도구(Claude Code, Codex, Gemini CLI 등)와 �
 | AI 기능 | Gemini API 무료 등급, 키는 각자 발급해 스크립트 속성이나 설정 화면에 입력 | `references/secrets-and-login.md` |
 | 학사일정·급식 | NEIS 오픈 API, 인증키는 각자 발급 | `references/secrets-and-login.md` |
 | 링크 나눠 주기 | da.gd 단축 URL + QR 코드 | `references/gas-clasp.md` |
+| 학생 개인정보 | 학생마다 무작위 UID, 기록 탭엔 UID만, 이름·학번·연락처 칸은 암호화(열쇠는 스크립트 속성) | `references/student-privacy.md` |
 | 큰 게임·큰 앱 | Vite + React + TypeScript + Tailwind를 한 파일로 빌드해 GAS에 올림 | — |
 
 **GAS 배포는 반드시 지킨다** (가장 많이 사고가 난 부분):
@@ -168,6 +170,12 @@ description: 교사가 AI 코딩 도구(Claude Code, Codex, Gemini CLI 등)와 �
 - API 키(Gemini, NEIS)와 Firebase 프로젝트는 **각 선생님이 직접 발급**한다.
 - 비밀번호는 **한/영 전환 실수**로 한글 자판으로 쳐도 통과하게 한다. 비밀번호를 두 번 저장하지 말고, 입력값을 영문 자판으로 바꿔서 비교한다(`references/secrets-and-login.md`의 함수 사용).
 - 학생 로그인은 학번 + 이름 + 교사가 준 개인 코드처럼 단순하게 한다.
+- **학생 개인정보는 UID로 다룬다** (`references/student-privacy.md`에 시험한 코드와 절차가 있다). 화면은 그대로, 시트에서만 가려진다.
+  - 학생마다 무작위 학생ID를 붙이고, 출결·점수·응답·상담 같은 기록 탭에는 이름·학번 대신 학생ID만 적는다.
+  - 이름·학번·연락처·메모는 학생 탭 한 곳에만 두고 `Pii.lock`으로 잠근다. 열쇠는 스크립트 속성 `DATA_KEY`.
+  - 암호화를 켜면 선생님이 `DATA_KEY`(복구 열쇠)를 구글 계정 밖에 보관하게 클릭 순서로 안내한다. 잃으면 아무도 못 푼다고 분명히 말한다.
+  - 학생 화면에는 그 학생 자신의 정보만 보낸다.
+  - 이미 실제 이름이 든 앱은 그 자리에서 고치지 않는다(시트 버전 기록에 남음). 새 시트로 잠가 옮기고 → 대조하고 → 바꾸고, 옛 시트는 선생님이 며칠 써 본 뒤 허락할 때 지운다.
 - 외부 사이트 자동 로그인(업무 포털, 나이스 등)은 보안 위험과 불안정함(네트워크·IP·사이트 변경)을 **처음에 쉬운 말로** 설명하고, 본인 PC 전용으로만 만든다. 배포본에는 넣지 않는다.
 - 테스트 계정으로 실제 외부 사이트에 가입하거나 로그인하지 않는다. 실제 사이트 확인은 선생님에게 부탁한다.
 
